@@ -6,6 +6,7 @@
     omnix
 </h1>
 <p align="center">
+  Prototype to fetch, structure and browse MIND xenograft data from SLIMS.
 </p>
 
 [![Pipeline Status](https://img.shields.io/github/actions/workflow/status/sdsc-ordes/omnix/normal.yaml?label=ci)](https://github.com/sdsc-ordes/omnix/actions/workflows/normal.yaml)
@@ -115,12 +116,19 @@ There are three different groups of commands:
 - **nix**: they require a flake-enabled Nix installation
 - **omnix**: they are convenience wrappers to run the omnix CLI
 
+## Documentation
+
+- [SLIMS data model](docs/slims-data-model.md): how SLIMS content is fetched, stored and linked in the snapshot.
+- [Recommended next steps](docs/next-steps.md): the proposed PDX data model and how to standardize data entry in SLIMS.
+
+
 ## Development
 
 Read first the [Contribution Guidelines](/CONTRIBUTING.md).
 
 For technical documentation on setup and development, see the
 [Development Guide](docs/development-guide.md)
+
 
 ## Copyright
 
