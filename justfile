@@ -13,19 +13,23 @@ default:
     just --list --unsorted
 
 # Enter the default Nix development shell and execute the command `"$@`.
+[group('nix')]
 develop *args:
     just nix::develop "default" "$@"
 
 # Format the project.
+[group('nix')]
 format *args:
     "{{root_dir}}/tools/scripts/setup-config-files.sh"
     nix run --accept-flake-config {{flake_dir}}#treefmt -- "$@"
 
 # Setup the project.
+[group('general')]
 setup *args:
     cd "{{root_dir}}" && ./tools/scripts/setup.sh
 
 # Run commands over the ci development shell.
+[group('nix')]
 ci *args:
     just nix::develop "ci" "$@"
 
@@ -34,42 +38,33 @@ ci *args:
 lint *args:
     ruff check
 
-# Build the project.
-[group('general')]
-build *args:
-    uv build --out-dir "{{build_dir}}" "$@"
 
 # Test the project. Allow for no tests (pytest exit code 5)
 [group('general')]
 test *args:
     uv run pytest "$@" || [ $? -eq 5 ]
 
-# Run an executable.
-[group('general')]
+# Run an omnix command.
+[group('omnix')]
 run *args:
     uv run omnix "$@"
 
-# Run the Jupyter notebook.
-[group('general')]
-notebook *args:
-    uv run python -m notebook "$@"
-
 # Build the local SQLite snapshot from SLIMS (connect to its VPN first if needed).
-[group('general')]
+[group('omnix')]
 snapshot *args:
     uv run omnix snapshot "$@"
 
 # Serve the web app over the local snapshot (no VPN needed).
-[group('general')]
+[group('omnix')]
 serve *args:
     uv run omnix serve "$@"
 
 # Rebuild the content type tables over the local snapshot (no VPN needed).
-[group('general')]
+[group('omnix')]
 rebuild *args:
     uv run omnix rebuild "$@"
 
 # Dump all column values for each SLIMS table (Content, Experiment...).
-[group('general')]
+[group('omnix')]
 dump *args:
     uv run omnix dump "$@"

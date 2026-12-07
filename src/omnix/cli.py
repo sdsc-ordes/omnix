@@ -143,7 +143,8 @@ def build_parser() -> argparse.ArgumentParser:
     p_serve.add_argument("--debug", action="store_true")
     p_serve.set_defaults(func=cmd_serve)
 
-    p_dump = sub.add_parser("dump", help="Print raw Content records (debugging).")
+    p_dump = sub.add_parser("dump", help="Print raw records per tables (debugging). Tables are:"
+        " 'Experiment', 'Experiment Run', 'Experiment Runstep', 'Runstep Content' and 'Content'.")
     p_dump.add_argument("-n", type=int, default=1, help="Rows per table.")
     p_dump.set_defaults(func=cmd_dump)
 
