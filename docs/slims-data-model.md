@@ -1,4 +1,4 @@
-# Xenograft data model
+# SLIMS Content Data Model
 
 ## SLIMS hierarchy
 
@@ -40,9 +40,9 @@ column dump; the row itself carries only identity, type and derivation.
 | `original_content` | `cntn_fk_originalContent` | derivation link                      |
 | `raw_json`         | all non-empty columns     | `{name: [title, display]}`           |
 
-### Typed tables
+### Data Type Tables
 
-After fetching, specific types tables are constructed for the data type `Mouse`,
+After fetching, specific data type tables are constructed for the data type `Mouse`,
 `Tumor` and `Assay`. It carries the `pk`, `type` and `raw_json` from the base
 content table + additional and specifc information to each type. These pieces of
 information can come from slims columns or derived from the project structure.
@@ -97,7 +97,7 @@ Currently only content of type: `Slide`, `Blood Sample`, `Tissue for RNA`,
 | `exp_name`         | experiment the assay belongs to                                 |
 | `original_content` | the content it was physically derived from, referenced on slims |
 
-### Linked tables
+### Linked Tables
 
 Linked tables are created to store the relational link between experiment
 (experiment name) and tumor (mammoid). A one-to-one correspondance is assumed
