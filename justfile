@@ -38,6 +38,10 @@ ci *args:
 lint *args:
     ruff check
 
+# Build the project.
+[group('general')]
+build *args:
+    uv build --out-dir "{{build_dir}}" "$@"
 
 # Test the project. Allow for no tests (pytest exit code 5)
 [group('general')]
