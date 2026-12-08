@@ -14,11 +14,11 @@ SLIMS columns have cryptic names (e.g. ``cntn_fk_status``). Each column also
 carries a human-readable ``title`` ("Status"), a resolved ``displayValue``
 ("Available") and the raw ``value`` (10). `dump` prints all three.
 """
-
 import argparse
-from slims.criteria import not_equals
-from . import store
 
+from slims.criteria import not_equals
+
+from . import store
 
 # `serve` reads only the local snapshot, so the SLIMS/HTTP stack (`requests`,
 # `slims`, and the client/extract/snapshot modules) is imported lazily inside the
@@ -93,7 +93,8 @@ def cmd_snapshot(args) -> None:
 
 
 def cmd_rebuild(args) -> None:
-    from pathlib import Path   # noqa: PLC0415
+    from pathlib import Path  # noqa: PLC0415
+
     from . import store  # noqa: PLC0415
 
     db = Path(args.db)

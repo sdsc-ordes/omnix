@@ -130,7 +130,7 @@ def create_app(db_path: str | Path = store.DEFAULT_DB) -> Flask:
         list_options = store.ListOptions(filters=request.args.to_dict(), limit=1_000_000, offset=0)
         rows, _ = store.list_entity(conn, kind.view, list_options)
         drop = {"raw_json"}
-        dicts = [{k: r[k] for k in r.keys() if k not in drop} for r in rows]
+        dicts = [{k: r[k] for k in r if k not in drop} for r in rows]
         if fmt == "json":
             return Response(
                 json.dumps(dicts, indent=2), mimetype="application/json",

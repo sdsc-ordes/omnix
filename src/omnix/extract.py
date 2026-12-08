@@ -6,14 +6,15 @@ its name (`cntp_name`).
 from __future__ import annotations
 
 import logging
-from collections.abc import Iterator
+from collections.abc import Iterator, Sequence
 from itertools import batched
-from typing import Any, Sequence
+from typing import Any
 
-from slims.criteria import equals, is_one_of, conjunction, is_not_one_of
+from slims.criteria import conjunction, equals, is_not_one_of, is_one_of
 from slims.slims import Slims
-from .slims_spec import TableSpec, CONTENT
+
 from .content_types import TUMOR_TYPES
+from .slims_spec import CONTENT, TableSpec
 
 logger = logging.getLogger(__name__)
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
-from . import extract, store, transform, slims_spec
+from . import extract, slims_spec, store, transform
 from .client import connect, load_config
 
 logger = logging.getLogger(__name__)
