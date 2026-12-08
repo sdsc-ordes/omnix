@@ -42,10 +42,11 @@ column dump; the row itself carries only identity, type and derivation.
 
 ### Data Type Tables
 
-After fetching, specific data type tables are constructed for the data type `Mouse`,
-`Tumor` and `Assay`. It carries the `pk`, `type` and `raw_json` from the base
-content table + additional and specifc information to each type. These pieces of
-information can come from slims columns or derived from the project structure.
+After fetching, specific data type tables are constructed for the data type
+`Mouse`, `Tumor` and `Assay`. It carries the `pk`, `type` and `raw_json` from
+the base content table + additional and specifc information to each type. These
+pieces of information can come from slims columns or derived from the project
+structure.
 
 **all_content** is a hidden fallback over every type, so content outside the
 three kinds above still renders a detail page.

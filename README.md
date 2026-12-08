@@ -118,9 +118,10 @@ There are three different groups of commands:
 
 ## Documentation
 
-- [SLIMS data model](docs/slims-data-model.md): how SLIMS content is fetched, stored and linked in the snapshot.
-- [Recommended next steps](docs/next-steps.md): the proposed PDX data model and how to standardize data entry in SLIMS.
-
+- [SLIMS data model](docs/slims-data-model.md): how SLIMS content is fetched,
+  stored and linked in the snapshot.
+- [Recommended next steps](docs/next-steps.md): the proposed PDX data model and
+  how to standardize data entry in SLIMS.
 
 ## Development
 
@@ -128,7 +129,6 @@ Read first the [Contribution Guidelines](/CONTRIBUTING.md).
 
 For technical documentation on setup and development, see the
 [Development Guide](docs/development-guide.md)
-
 
 ## Copyright
 
