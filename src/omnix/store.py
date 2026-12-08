@@ -3,14 +3,14 @@
 Uses only the stdlib ``sqlite3``. The snapshot is a plain file (default
 ``.omnix/snapshot.db``); ``omnix serve`` opens it read-only.
 """
-
 from __future__ import annotations
 
 import json
 import sqlite3
-from pathlib import Path
-from typing import Any, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
 
 from . import content_types
 
@@ -281,7 +281,7 @@ def write_meta(
 
 def all_linked_content_pks(conn: sqlite3.Connection) -> set[int]:
     rows = conn.execute("SELECT DISTINCT content_pk FROM runstep_content").fetchall()
-    return set([r[0] for r in rows])
+    return {r[0] for r in rows}
 
 
 def counts(

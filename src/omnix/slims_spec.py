@@ -3,10 +3,9 @@
 Everything instance-specific lives here so a rename is a one-line fix instead of
 across modules.
 """
-
 from __future__ import annotations
-from dataclasses import dataclass
 
+from dataclasses import dataclass
 
 SLIMS_BASE_URL = "https://slims.epfl.ch/upbri/Slims.html?initialModule=eln&initialRecordGuid="
 

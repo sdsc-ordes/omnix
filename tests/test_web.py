@@ -1,11 +1,11 @@
 # tests/test_web.py
 
-import pytest
 import shutil
 from pathlib import Path
 
-from omnix import content_types, store
+import pytest
 
+from omnix import content_types, store
 from omnix.web.app import create_app
 
 

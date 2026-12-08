@@ -7,16 +7,12 @@ There is one generic ``content`` row for each SLIMS content record.
 The Tumor/Mouse/Assay types are projected out of the stored ``content``
 table as new SQL tables (see ``content_types`` and ``store.build_type_tables``).
 """
-
-
 from __future__ import annotations
 
 import json
 from typing import Any
 
-from . import slims_spec, content_types
-
-
+from . import content_types, slims_spec
 
 # --- low-level column access -------------------------------------------------
 
